@@ -44,7 +44,7 @@ export default function BrandIntro() {
       <div className="brand-intro-mark">
         <div className="brand-intro-content">
           <img
-            src={asset("/images/intro-monogram.svg")}
+            src={asset("/images/intro-monogram.svg?v=20261212-smooth-c")}
             alt=""
             width="494"
             height="310"

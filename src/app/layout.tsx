@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@fontsource/montserrat/500.css";
-import "@fontsource/montserrat/600.css";
 import "./globals.css";
 import "./brand-intro.css";
 import BrandIntro from "../components/BrandIntro";
@@ -9,6 +8,11 @@ import { LanguageProvider } from "../components/Language";
 import SkipLink from "../components/SkipLink";
 const seasons = localFont({
   src: [
+    {
+      path: "../fonts/theseasons-light-demo.otf",
+      weight: "300",
+      style: "normal",
+    },
     {
       path: "../fonts/theseasons-regular-demo.otf",
       weight: "400",

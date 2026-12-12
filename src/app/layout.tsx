@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
 import "./globals.css";
+import "./brand-intro.css";
+import BrandIntro from "../components/BrandIntro";
 import { LanguageProvider } from "../components/Language";
 import SkipLink from "../components/SkipLink";
 const seasons = localFont({
@@ -34,6 +36,10 @@ export default function RootLayout({
   return (
     <html lang="nl" className={seasons.variable}>
       <body>
+        <BrandIntro />
+        <noscript>
+          <style>{`.brand-intro { display: none !important; }`}</style>
+        </noscript>
         <LanguageProvider>
           <SkipLink />
           {children}

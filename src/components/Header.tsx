@@ -12,8 +12,18 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const outside = Array.from(
+      document.querySelectorAll<HTMLElement>("main, footer, .skip-link"),
+    );
+    const previousInert = outside.map((element) => element.inert);
+    outside.forEach((element) => {
+      element.inert = true;
+    });
     const first = nav.current?.querySelector<HTMLAnchorElement>("a");
     first?.focus();
     const key = (event: KeyboardEvent) => {
@@ -22,20 +32,19 @@ export default function Header() {
         trigger.current?.focus();
       }
       if (event.key === "Tab") {
-        const links = Array.from(
-          nav.current?.querySelectorAll<HTMLAnchorElement>("a") || [],
-        );
-        const first = links[0],
-          last = links.at(-1);
+        const controls = Array.from(
+          header.current?.querySelectorAll<HTMLElement>(
+            "a[href], button:not([disabled])",
+          ) || [],
+        ).filter((element) => element.getClientRects().length > 0);
+        const first = controls[0],
+          last = controls.at(-1);
         if (!event.shiftKey && document.activeElement === last) {
           event.preventDefault();
-          trigger.current?.focus();
+          first?.focus();
         } else if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
-          trigger.current?.focus();
-        } else if (document.activeElement === trigger.current) {
-          event.preventDefault();
-          (event.shiftKey ? last : first)?.focus();
+          last?.focus();
         }
       }
     };
@@ -44,13 +53,22 @@ export default function Header() {
     const close = () => setOpen(false);
     mq.addEventListener("change", close);
     return () => {
+      document.body.style.overflow = previousOverflow;
+      outside.forEach((element, index) => {
+        element.inert = previousInert[index];
+      });
       document.removeEventListener("keydown", key);
       mq.removeEventListener("change", close);
     };
   }, [open]);
   return (
-    <header className="header">
-      <Link className="brand" href="/#home" aria-label="Kairo Creative — home">
+    <header ref={header} className={open ? "header menu-is-open" : "header"}>
+      <Link
+        className="brand"
+        href="/#home"
+        aria-label="Kairo Creative — home"
+        onClick={() => setOpen(false)}
+      >
         <img
           src={asset("/images/monogram-cream.png")}
           width="55"

@@ -8,17 +8,30 @@
   min-height: 100svh;
   background: var(--espresso, #24160f);
   color: var(--cream, #f5f0e8);
-  animation: brand-intro-exit 700ms cubic-bezier(0.22, 1, 0.36, 1) 2100ms both;
+  animation: brand-intro-exit 900ms cubic-bezier(0.22, 1, 0.36, 1) 4800ms both;
 }
 .brand-intro-mark {
-  width: clamp(150px, 17vw, 240px);
-  animation: brand-intro-reveal 1150ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  width: min(80vw, 360px);
+  text-align: center;
+  animation: brand-intro-reveal 2400ms ease-in-out 200ms both;
+}
+.brand-intro-content {
+  animation: brand-intro-mark-exit 650ms ease 4400ms both;
 }
 .brand-intro-mark img {
-  width: 100%;
+  width: clamp(145px, 14vw, 200px);
   height: auto;
   display: block;
-  animation: brand-intro-mark-exit 450ms ease 1850ms both;
+  margin-inline: auto;
+}
+.brand-intro-mark p {
+  margin: 26px 0 0;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 @keyframes brand-intro-reveal {
   from {
@@ -48,8 +61,8 @@
   }
 }
 @media (max-width: 760px) {
-  .brand-intro-mark {
-    width: clamp(145px, 40vw, 190px);
+  .brand-intro-mark img {
+    width: clamp(125px, 34vw, 165px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

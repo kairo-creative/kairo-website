@@ -1,10 +1,7 @@
-# Branded opening animation
+# Written monogram intro
 
-- On a full document visit, show the supplied cream monogram centered on the existing espresso brand color.
-- Fade in the complete monogram and KAIRO CREATIVE AGENCY label together over 2.4 seconds, hold, then fade into the page within about six seconds. Do not use a typewriter, wipe, drawing or letter-by-letter effect.
-- Use a responsive logo size and viewport cover on desktop and mobile.
-- The shared root layout must not replay the animation during internal navigation.
-- Honor reduced motion; Escape or Tab dismisses the intro immediately.
-- Release scroll lock after completion and on unmount.
-- CSS hides the overlay even if hydration fails; without JavaScript, the overlay is hidden.
-- Use the exact supplied monogram, preserving its proportions and transparency.
+- Reveal only the exact supplied cream monogram, with no text underneath.
+- Animate an SVG stroke mask along the monogram's stem, diagonal and curved flourish, preserving the original logo artwork.
+- Finish the writing in about 1.7 seconds, pause briefly, then reveal the website; total intro about 2.8 seconds.
+- Keep the established responsive logo size and espresso background.
+- Preserve Escape/Tab dismissal, reduced-motion bypass, automatic scroll restoration and one intro per document visit.

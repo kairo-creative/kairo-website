@@ -8,14 +8,14 @@
   min-height: 100svh;
   background: var(--espresso, #24160f);
   color: var(--cream, #f5f0e8);
-  animation: brand-intro-exit 350ms ease 1400ms both;
+  animation: brand-intro-exit 350ms ease 1700ms both;
 }
 .brand-intro-mark {
   width: min(80vw, 360px);
   text-align: center;
 }
 .brand-intro-content {
-  animation: brand-intro-mark-fade 1400ms ease-in-out both;
+  animation: brand-intro-mark-fade 1700ms ease-in-out both;
 }
 .brand-intro-mark img {
   width: clamp(145px, 14vw, 200px);
@@ -28,8 +28,8 @@
   100% {
     opacity: 0;
   }
-  43%,
-  68% {
+  53%,
+  74% {
     opacity: 1;
   }
 }

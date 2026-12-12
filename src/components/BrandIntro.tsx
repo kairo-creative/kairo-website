@@ -17,12 +17,12 @@ export default function BrandIntro() {
       document.body.style.overflow = previousOverflow;
     };
     const elapsed = Number(layer.current?.getAnimations()[0]?.currentTime ?? 0);
-    if (motion.matches || elapsed >= 2050) {
+    if (motion.matches || elapsed >= 2350) {
       finish();
       return;
     }
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(finish, Math.max(0, 2100 - elapsed));
+    const timer = window.setTimeout(finish, Math.max(0, 2400 - elapsed));
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape" || event.key === "Tab") finish();
     };

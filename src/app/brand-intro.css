@@ -8,14 +8,14 @@
   min-height: 100svh;
   background: var(--espresso, #24160f);
   color: var(--cream, #f5f0e8);
-  animation: brand-intro-exit 350ms ease 1700ms both;
+  animation: brand-intro-exit 350ms ease 2000ms both;
 }
 .brand-intro-mark {
   width: min(80vw, 360px);
   text-align: center;
 }
 .brand-intro-content {
-  animation: brand-intro-mark-fade 1700ms ease-in-out both;
+  animation: brand-intro-mark-fade 2000ms ease-in-out both;
 }
 .brand-intro-mark img {
   width: clamp(145px, 14vw, 200px);
@@ -24,13 +24,16 @@
   margin-inline: auto;
 }
 @keyframes brand-intro-mark-fade {
-  0%,
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  60%,
+  78% {
+    opacity: 1;
+  }
   100% {
     opacity: 0;
-  }
-  53%,
-  74% {
-    opacity: 1;
   }
 }
 @keyframes brand-intro-exit {

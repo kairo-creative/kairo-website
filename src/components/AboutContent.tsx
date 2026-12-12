@@ -103,10 +103,17 @@ export default function AboutContent() {
           />
           <div className="about-hero-copy">
             <p className="eyebrow">{c.eyebrow}</p>
-            <h1 id="about-title">
-              {c.hero[0]}
-              <br />
-              {c.hero[1]}
+            <h1 id="about-title" aria-label={c.hero.join(" ")}>
+              <span aria-hidden="true">
+                {c.hero[0].split("ë").map((part, index) => (
+                  <span key={index}>
+                    {index > 0 && <span className="seasons-diaeresis">e</span>}
+                    {part}
+                  </span>
+                ))}
+                <br />
+                {c.hero[1]}
+              </span>
             </h1>
             <div className="about-rule" />
             <p className="about-introduction">{c.introduction}</p>

@@ -2,7 +2,7 @@ export const navigation = [
   { label: "Home", href: "/#home" },
   { label: "Services", href: "/#services" },
   { label: "Work", href: "/#work" },
-  { label: "About", href: "/about/" },
+  { label: "About", href: "/about/#main" },
   { label: "Contact", href: "#contact" },
 ];
 export const services = [

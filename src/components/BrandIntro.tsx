@@ -17,12 +17,12 @@ export default function BrandIntro() {
       document.body.style.overflow = previousOverflow;
     };
     const elapsed = Number(layer.current?.getAnimations()[0]?.currentTime ?? 0);
-    if (motion.matches || elapsed >= 2750) {
+    if (motion.matches || elapsed >= 1750) {
       finish();
       return;
     }
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(finish, Math.max(0, 2800 - elapsed));
+    const timer = window.setTimeout(finish, Math.max(0, 1800 - elapsed));
     const key = (event: KeyboardEvent) => {
       if (event.key === "Escape" || event.key === "Tab") finish();
     };
@@ -44,7 +44,7 @@ export default function BrandIntro() {
       <div className="brand-intro-mark">
         <div className="brand-intro-content">
           <img
-            src={asset("/images/intro-monogram.svg?v=20261212-smooth-c")}
+            src={asset("/images/monogram-cream.png")}
             alt=""
             width="494"
             height="310"

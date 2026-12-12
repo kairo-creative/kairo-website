@@ -41,7 +41,7 @@
 .seasons-diaeresis::after {
   content: "";
   position: absolute;
-  top: 0.18em;
+  top: 0.04em;
   left: 50%;
   width: 0.045em;
   height: 0.045em;

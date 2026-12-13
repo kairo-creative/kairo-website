@@ -99,7 +99,10 @@ export default function ServicesContent() {
                   <p>{card.description}</p>
                   <span className="services-rule" aria-hidden="true" />
                   <p>{card.details}</p>
-                  <Link className="offering-project-link" href="/#work">
+                  <Link
+                    className="offering-project-link"
+                    href={`/work/?category=${serviceIds[index]}#selected-work`}
+                  >
                     <span>{card.link}</span>
                     <span className="round-arrow" aria-hidden="true">
                       <Arrow />
@@ -125,14 +128,26 @@ export default function ServicesContent() {
             </h2>
             <p className="process-intro">{c.processText}</p>
             <div className="process-steps">
-              <div className="process-current" aria-live="polite" aria-atomic="true">
+              <div
+                className="process-current"
+                aria-live="polite"
+                aria-atomic="true"
+              >
                 {c.steps.map((step, index) => (
                   <div
                     key={index}
-                    className={index === active ? "process-frame is-current" : "process-frame"}
+                    className={
+                      index === active
+                        ? "process-frame is-current"
+                        : "process-frame"
+                    }
                     aria-hidden={index !== active}
                   >
-                    <p className="process-number"><span>{String(index + 1).padStart(2, "0")}</span><span aria-hidden="true">/</span><span className="process-total">04</span></p>
+                    <p className="process-number">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <span aria-hidden="true">/</span>
+                      <span className="process-total">04</span>
+                    </p>
                     <h3 id={`process-step-title-${index}`}>{step.title}</h3>
                     <p className="process-description">{step.text}</p>
                   </div>
@@ -143,7 +158,8 @@ export default function ServicesContent() {
                 onClick={() => setActive((step) => (step + 1) % c.steps.length)}
                 aria-label={`${c.next}: ${c.steps[(active + 1) % c.steps.length].title}`}
               >
-                {c.next}<Arrow />
+                {c.next}
+                <Arrow />
               </button>
             </div>
           </div>
@@ -175,7 +191,9 @@ export default function ServicesContent() {
               {c.storyTitle[0]}
               <br />
               <span>{c.storyTitle[1].split(". ")[0]}.</span>{" "}
-              <span className="story-impact">{c.storyTitle[1].split(". ").slice(1).join(". ")}</span>
+              <span className="story-impact">
+                {c.storyTitle[1].split(". ").slice(1).join(". ")}
+              </span>
             </h2>
           </div>
           <div className="services-story-copy">

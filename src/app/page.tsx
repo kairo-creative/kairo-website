@@ -25,7 +25,7 @@ export default function Home() {
           <div className="intro-body">
             <p>
               {t(
-                "Kairo Creative is een branding- en designbureau dat merken helpt hun visie tot leven te brengen. Met strategisch denken, creatieve direction en een duidelijke visuele identiteit creëren we merken die impact maken en blijven hangen.",
+                "Kairo Creative is een branding- en designbureau dat merken helpt hun visie tot leven te brengen. Met strategisch denken, creatieve richting en een duidelijke visuele identiteit creëren we merken die impact maken en blijven hangen.",
               )}
             </p>
             <Link className="text-link" href="/about/">
@@ -44,7 +44,7 @@ export default function Home() {
               href={`/services/#${["branding", "design", "creative-direction"][index]}`}
               className="service-card"
               key={service.number}
-              aria-label={`${service.title} — ${t("Lees verder")}`}
+              aria-label={`${t(service.title)} — ${t("Lees verder")}`}
             >
               <img
                 src={asset(`/images/${service.image}-1440.webp`)}
@@ -60,7 +60,7 @@ export default function Home() {
               )}
               <div className="service-caption">
                 <span>{service.number}</span>
-                <h3>{service.title}</h3>
+                <h3>{t(service.title)}</h3>
                 <p>{t(service.description)}</p>
                 <span className="text-link">
                   {t("Lees verder")} <Arrow />

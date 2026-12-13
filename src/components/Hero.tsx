@@ -71,7 +71,7 @@ export default function Hero() {
           <br className="desktop-break" /> {t("en visuele storytelling.")}
         </p>
         <div className="hero-actions">
-          <a className="button filled" href="#work">
+          <a className="button filled" href="/work/#main">
             {t("Bekijk ons werk")} <Arrow />
           </a>
           <a className="button outlined" href="/services/#main">

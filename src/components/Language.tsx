@@ -22,11 +22,12 @@ const english: Record<string, string> = {
   "Bekijk ons werk": "View our work",
   "Onze services": "Our services",
   "Onze diensten": "Our services",
+  "Creatieve richting": "Creative Direction",
   "Bekijk onze diensten": "View our services",
   "Ontworpen met intentie.": "Designed with intention.",
   "Gebouwd voor": "Built for",
   "impact.": "impact.",
-  "Kairo Creative is een branding- en designbureau dat merken helpt hun visie tot leven te brengen. Met strategisch denken, creatieve direction en een duidelijke visuele identiteit creëren we merken die impact maken en blijven hangen.":
+  "Kairo Creative is een branding- en designbureau dat merken helpt hun visie tot leven te brengen. Met strategisch denken, creatieve richting en een duidelijke visuele identiteit creëren we merken die impact maken en blijven hangen.":
     "Kairo Creative is a branding and design agency that helps brands bring their vision to life. Through strategic thinking, creative direction and a distinctive visual identity, we create brands that make an impact and leave a lasting impression.",
   "Lees verder": "Read more",
   "neem contact op": "get in touch",

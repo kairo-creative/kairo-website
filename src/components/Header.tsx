@@ -90,6 +90,7 @@ export default function Header() {
             aria-current={
               (item.label === "About" && pathname.startsWith("/about")) ||
               (item.label === "Services" && pathname.startsWith("/services")) ||
+              (item.label === "Work" && pathname.startsWith("/work")) ||
               (item.label === "Home" && pathname === "/")
                 ? "page"
                 : undefined

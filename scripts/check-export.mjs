@@ -2,7 +2,7 @@ import { readFile, access } from "node:fs/promises";
 import assert from "node:assert/strict";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 let checked = 0;
-for (const route of ["", "/about", "/services"]) {
+for (const route of ["", "/about", "/services", "/work"]) {
   const html = await readFile(`out${route}/index.html`, "utf8");
   const urls = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)]
     .map((match) => match[1])
@@ -23,6 +23,19 @@ for (const route of ["", "/about", "/services"]) {
     assert.match(html, /Jill Sances/i);
     assert.match(html, /1 PETRUS 4:10/);
     assert.equal((html.match(/class="value-card"/g) || []).length, 4);
+  } else if (route === "/work") {
+    assert.match(html, /id="work-grid"/);
+    assert.match(html, /<dialog/);
+    assert.equal((html.match(/class="work-project"/g) || []).length, 8);
+    for (const name of [
+      "Golden Angel Society",
+      "Main Beauté",
+      "Skye Clothing",
+      "BW Goodies",
+      "Work Division",
+      "Royal Touch",
+    ])
+      assert.ok(html.includes(name));
   } else {
     assert.match(html, /id="process"/);
     assert.match(html, /id="process-step-title-0"/);
@@ -33,5 +46,5 @@ for (const route of ["", "/about", "/services"]) {
   }
 }
 console.log(
-  `PASS: three pages, ${checked} asset and route references, headings, navigation and About sections.`,
+  `PASS: four pages, ${checked} asset and route references, headings, navigation and About sections.`,
 );

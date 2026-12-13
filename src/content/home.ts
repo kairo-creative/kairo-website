@@ -1,7 +1,7 @@
 export const navigation = [
   { label: "Home", href: "/#home" },
   { label: "Services", href: "/services/#main" },
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work/#main" },
   { label: "About", href: "/about/#main" },
   { label: "Contact", href: "#contact" },
 ];
@@ -22,7 +22,7 @@ export const services = [
   },
   {
     number: "03",
-    title: "Creative Direction",
+    title: "Creatieve richting",
     description: "Concept · Art direction · Visuele storytelling · Campagnes",
     image: "creative-direction",
     alt: "Creatief werk achter een laptop in warm zonlicht",

@@ -25,7 +25,7 @@ for (const route of ["", "/about", "/services"]) {
     assert.equal((html.match(/class="value-card"/g) || []).length, 4);
   } else {
     assert.match(html, /id="process"/);
-    assert.match(html, /id="process-step-title"/);
+    assert.match(html, /id="process-step-title-0"/);
     assert.match(html, /Kennismaken/);
     assert.match(html, /aria-live="polite"/);
     assert.doesNotMatch(html, /process-step-toggle/);

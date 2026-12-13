@@ -126,9 +126,17 @@ export default function ServicesContent() {
             <p className="process-intro">{c.processText}</p>
             <div className="process-steps">
               <div className="process-current" aria-live="polite" aria-atomic="true">
-                <p className="process-number"><span>{String(active + 1).padStart(2, "0")}</span><span aria-hidden="true">/</span><span className="process-total">04</span></p>
-                <h3 id="process-step-title">{c.steps[active].title}</h3>
-                <p className="process-description">{c.steps[active].text}</p>
+                {c.steps.map((step, index) => (
+                  <div
+                    key={index}
+                    className={index === active ? "process-frame is-current" : "process-frame"}
+                    aria-hidden={index !== active}
+                  >
+                    <p className="process-number"><span>{String(index + 1).padStart(2, "0")}</span><span aria-hidden="true">/</span><span className="process-total">04</span></p>
+                    <h3 id={`process-step-title-${index}`}>{step.title}</h3>
+                    <p className="process-description">{step.text}</p>
+                  </div>
+                ))}
               </div>
               <button
                 className="button espresso-button"

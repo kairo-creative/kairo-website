@@ -196,6 +196,9 @@
   margin-top: 22px;
 }
 .process-steps { margin-top: 52px; }
+.process-current { display: grid; }
+.process-frame { grid-area: 1 / 1; }
+.process-frame:not(.is-current) { visibility: hidden; pointer-events: none; }
 .process-number { display: flex; gap: 12px; font-family: Montserrat,sans-serif; font-size: 20px; font-weight: 500; }
 .process-total { opacity: .7; }
 .process-current h3 { font-size: 32px; line-height: 1.1; letter-spacing: -.03em; margin: 18px 0; }

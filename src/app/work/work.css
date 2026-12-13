@@ -349,7 +349,7 @@
 }
 .work-project-film video {
   display: block;
-  width: min(100%, 440px);
+  width: min(100%, 440px, 36.5625svh);
   height: auto;
   aspect-ratio: 9/16;
   margin: 20px auto;

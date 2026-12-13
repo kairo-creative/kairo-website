@@ -172,6 +172,24 @@ export default function WorkContent() {
             <p className="work-project-scope">
               {selected.deliverables[language]}
             </p>
+            {selected.video && (
+              <figure className="work-project-film">
+                <h3 className="eyebrow">{c.videoLabel}</h3>
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  width="720"
+                  height="1280"
+                  poster={asset(selected.video.poster)}
+                  aria-label={`${selected.name} — ${c.videoLabel}`}
+                >
+                  <source src={asset(selected.video.src)} type="video/mp4" />
+                  <a href={asset(selected.video.src)}>{c.watchVideo}</a>
+                </video>
+                <figcaption>{selected.video.credit[language]}</figcaption>
+              </figure>
+            )}
             <div className="work-project-gallery">
               {selected.images.map((image, index) => (
                 <img

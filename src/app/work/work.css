@@ -331,6 +331,34 @@
   }
 }
 
-.work-project[data-project="main-beaute"] .work-project-image { background: #191718; }
-.work-project[data-project="skye-clothing"] .work-project-image { background: #272826; }
-.work-project[data-project="bw-goodies"] .work-project-image { background: #fff; }
+.work-project[data-project="main-beaute"] .work-project-image {
+  background: #191718;
+}
+.work-project[data-project="skye-clothing"] .work-project-image {
+  background: #272826;
+}
+.work-project[data-project="bw-goodies"] .work-project-image {
+  background: #fff;
+}
+
+.work-project-film {
+  margin: 0 0 40px;
+}
+.work-project-film h3 {
+  margin-top: 0;
+}
+.work-project-film video {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  aspect-ratio: 9/16;
+  margin: 20px auto;
+  background: #111;
+}
+.work-project-film figcaption {
+  max-width: 620px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 16px auto 0;
+  text-align: center;
+}

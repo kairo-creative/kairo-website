@@ -5,6 +5,7 @@ export type WorkProject = {
   categories: WorkCategory[];
   cover: string;
   images: string[];
+  video?: { src: string; poster: string; credit: { nl: string; en: string } };
   description: { nl: string; en: string };
   deliverables: { nl: string; en: string };
 };
@@ -51,6 +52,14 @@ export const workProjects: WorkProject[] = [
     name: "Skye Clothing",
     categories: ["branding", "creative-direction"],
     cover: "/images/work/skye-tags.webp",
+    video: {
+      src: "/videos/skye-campaign.mp4",
+      poster: "/images/work/skye-video-poster.webp",
+      credit: {
+        nl: "Creatieve regie: Kairo Creative. Shoot in samenwerking met een foto- en videograaf.",
+        en: "Creative direction: Kairo Creative. Shoot in collaboration with a photographer/videographer.",
+      },
+    },
     images: [
       "/images/work/skye-tags.webp",
       "/images/work/skye-brand-system.webp",
@@ -171,6 +180,8 @@ export const workCopy = {
     open: "Bekijk project",
     close: "Sluit project",
     scope: "Wat we hebben gemaakt",
+    videoLabel: "Campagnevideo",
+    watchVideo: "Bekijk de video",
     empty: "Binnenkort meer werk in deze categorie.",
     next: "Een nieuwe visie begint bij een gesprek.",
     contact: "Vertel over jouw project",
@@ -188,6 +199,8 @@ export const workCopy = {
     open: "View project",
     close: "Close project",
     scope: "What we created",
+    videoLabel: "Campaign film",
+    watchVideo: "Watch the video",
     empty: "More work in this category coming soon.",
     next: "A new vision begins with a conversation.",
     contact: "Tell us about your project",

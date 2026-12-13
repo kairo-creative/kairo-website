@@ -13,6 +13,9 @@ export default function LanguageSwitcher() {
     const outside = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     };
+    const focusOutside = (event: FocusEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -21,20 +24,15 @@ export default function LanguageSwitcher() {
     };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
+    document.addEventListener("focusin", focusOutside);
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
+      document.removeEventListener("focusin", focusOutside);
     };
   }, [open]);
   return (
-    <div
-      className="language-picker"
-      ref={root}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-          setOpen(false);
-      }}
-    >
+    <div className="language-picker" ref={root}>
       <button
         ref={trigger}
         className="language"

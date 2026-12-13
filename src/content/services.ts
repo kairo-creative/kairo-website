@@ -32,7 +32,7 @@ export const servicesCopy = {
         alt: "Kairo merkkaart op een lichte stof",
       },
       {
-        title: "Creative Director",
+        title: "Creatieve richting",
         description:
           "We bepalen de creatieve richting van een merk en zorgen dat alles visueel één sterk en herkenbaar geheel vormt.",
         details:

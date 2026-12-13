@@ -393,3 +393,9 @@
     line-height: 1.4;
   }
 }
+
+@media (min-width: 1101px) {
+  #design .offering-copy p:last-of-type {
+    margin-right: -24px;
+  }
+}

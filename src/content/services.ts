@@ -27,7 +27,7 @@ export const servicesCopy = {
         description:
           "We brengen de visuele identiteit tot leven in ontwerpen die het merk herkenbaar en consistent maken, zowel online als offline.",
         details:
-          "Editorial design · Webdesign · Packaging · Campagnematerialen · Digitale ervaringen · Brand toepassingen",
+          "Editorial design · Webdesign · Packaging · Campagnematerialen · Digitale ervaringen\u00a0·\nBrand toepassingen",
         link: "Bekijk design projecten",
         alt: "Kairo merkkaart op een lichte stof",
       },
@@ -105,7 +105,7 @@ export const servicesCopy = {
         description:
           "We bring your visual identity to life through recognisable and consistent design, both online and offline.",
         details:
-          "Editorial design · Web design · Packaging · Campaign materials · Digital experiences · Brand applications",
+          "Editorial design · Web design · Packaging · Campaign materials · Digital experiences\u00a0·\nBrand applications",
         link: "View design projects",
         alt: "A Kairo brand card on a light fabric",
       },

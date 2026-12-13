@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import Arrow from "./Arrow";
@@ -15,14 +15,6 @@ export default function ServicesContent() {
   const { language } = useLanguage();
   const c = servicesCopy[language];
   const [active, setActive] = useState(0);
-  const stepButtons = useRef<(HTMLButtonElement | null)[]>([]);
-  const focusNext = useRef(false);
-  useEffect(() => {
-    if (focusNext.current) {
-      stepButtons.current[active]?.focus({ preventScroll: true });
-      focusNext.current = false;
-    }
-  }, [active]);
 
   return (
     <>
@@ -133,64 +125,18 @@ export default function ServicesContent() {
             </h2>
             <p className="process-intro">{c.processText}</p>
             <div className="process-steps">
-              {c.steps.map((step, index) => (
-                <div
-                  className={`process-step${active === index ? " is-active" : ""}`}
-                  key={index}
-                >
-                  <h3>
-                    <button
-                      ref={(element) => {
-                        stepButtons.current[index] = element;
-                      }}
-                      id={`step-heading-${index}`}
-                      className="process-step-toggle"
-                      aria-expanded={active === index}
-                      aria-controls={`step-panel-${index}`}
-                      onClick={() => setActive(index)}
-                    >
-                      <span className="process-number">
-                        <span>{String(index + 1).padStart(2, "0")}</span>
-                        <span aria-hidden="true">/</span>
-                        <span className="process-total">04</span>
-                      </span>
-                      <span className="process-step-name">{step.title}</span>
-                      <span className="process-indicator" aria-hidden="true">
-                        {active === index ? "−" : "+"}
-                      </span>
-                    </button>
-                  </h3>
-                  <div
-                    id={`step-panel-${index}`}
-                    role="region"
-                    aria-labelledby={`step-heading-${index}`}
-                    hidden={active !== index}
-                    className="process-step-panel"
-                  >
-                    <p>{step.text}</p>
-                    {index < 3 ? (
-                      <button
-                        className="button espresso-button"
-                        onClick={() => {
-                          focusNext.current = true;
-                          setActive(index + 1);
-                        }}
-                      >
-                        {c.next}
-                        <Arrow />
-                      </button>
-                    ) : (
-                      <a
-                        className="button espresso-button"
-                        href="#project-start"
-                      >
-                        {c.start}
-                        <Arrow />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
+              <div className="process-current" aria-live="polite" aria-atomic="true">
+                <p className="process-number"><span>{String(active + 1).padStart(2, "0")}</span><span aria-hidden="true">/</span><span className="process-total">04</span></p>
+                <h3 id="process-step-title">{c.steps[active].title}</h3>
+                <p className="process-description">{c.steps[active].text}</p>
+              </div>
+              <button
+                className="button espresso-button"
+                onClick={() => setActive((step) => (step + 1) % c.steps.length)}
+                aria-label={`${c.next}: ${c.steps[(active + 1) % c.steps.length].title}`}
+              >
+                {c.next}<Arrow />
+              </button>
             </div>
           </div>
           <img

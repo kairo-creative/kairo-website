@@ -25,10 +25,10 @@ for (const route of ["", "/about", "/services"]) {
     assert.equal((html.match(/class="value-card"/g) || []).length, 4);
   } else {
     assert.match(html, /id="process"/);
-    for (let step = 0; step < 4; step++) {
-      assert.match(html, new RegExp(`id="step-heading-${step}"`));
-      assert.match(html, new RegExp(`id="step-panel-${step}"`));
-    }
+    assert.match(html, /id="process-step-title"/);
+    assert.match(html, /Kennismaken/);
+    assert.match(html, /aria-live="polite"/);
+    assert.doesNotMatch(html, /process-step-toggle/);
     assert.equal((html.match(/class="offering-card"/g) || []).length, 3);
   }
 }

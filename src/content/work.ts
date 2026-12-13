@@ -50,20 +50,21 @@ export const workProjects: WorkProject[] = [
     slug: "skye-clothing",
     name: "Skye Clothing",
     categories: ["branding", "creative-direction"],
-    cover: "/images/work/skye-shoot.webp",
+    cover: "/images/work/skye-tags.webp",
     images: [
-      "/images/work/skye-identity.webp",
+      "/images/work/skye-tags.webp",
+      "/images/work/skye-brand-system.webp",
       "/images/work/skye-shoot.webp",
-      "/images/work/skye-shoot-back.webp",
-      "/images/work/skye-shoot-campaign.webp",
+      "/images/work/skye-collection.webp",
+      "/images/work/skye-behind-the-scenes.webp",
     ],
     description: {
       nl: "Branding en creatieve richting voor Skye Clothing. Van het herkenbare logo tot de beeldtaal van de shoot: de merkidentiteit krijgt een gezicht in de presentatie van de collectie.",
       en: "Branding and creative direction for Skye Clothing. From the distinctive logo to the shoot’s visual language, the brand identity takes shape in the collection’s presentation.",
     },
     deliverables: {
-      nl: "Logo · Visuele identiteit · Creatieve richting voor de shoot",
-      en: "Logo · Visual identity · Creative direction for the shoot",
+      nl: "Logo · Visuele identiteit · Kledinglabels · Campagnecontent · Creatieve richting voor de shoot",
+      en: "Logo · Visual identity · Clothing labels · Campaign content · Creative direction for the shoot",
     },
   },
   {

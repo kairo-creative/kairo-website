@@ -37,7 +37,7 @@ export const servicesCopy = {
           "We bepalen de creatieve richting van een merk en zorgen dat alles visueel één sterk en herkenbaar geheel vormt.",
         details:
           "Creatieve concepten · Art direction · Beeldregie · Visuele storytelling · Campagnerichting · Content direction",
-        link: "Bekijk creative direction projecten",
+        link: "Bekijk projecten",
         alt: "Creatief werk achter een laptop",
       },
     ],
@@ -110,7 +110,7 @@ export const servicesCopy = {
         alt: "A Kairo brand card on a light fabric",
       },
       {
-        title: "Creative Director",
+        title: "Creative Direction",
         description:
           "We define a brand’s creative direction and ensure every visual element forms a strong, recognisable whole.",
         details:

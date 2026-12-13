@@ -174,7 +174,8 @@ export default function ServicesContent() {
             <h2 id="services-story-title">
               {c.storyTitle[0]}
               <br />
-              {c.storyTitle[1]}
+              <span>{c.storyTitle[1].split(". ")[0]}.</span>{" "}
+              <span className="story-impact">{c.storyTitle[1].split(". ").slice(1).join(". ")}</span>
             </h2>
           </div>
           <div className="services-story-copy">

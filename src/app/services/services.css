@@ -292,7 +292,7 @@
   .services-hero {
     height: calc(100svh - var(--header));
     min-height: 640px;
-    align-items: center;
+    align-items: flex-end;
   }
   .services-hero .services-background {
     object-position: 45% center;
@@ -306,7 +306,7 @@
   }
   .services-hero-copy {
     z-index: 2;
-    padding-block: 55px;
+    padding-block: 0 52px;
   }
   .services-hero h1 {
     font-size: clamp(42px, 9.3vw, 66px);
@@ -374,6 +374,10 @@
   }
   .services-story-heading h2 {
     font-size: 40px;
+  }
+  .story-impact {
+    display: block;
+    white-space: nowrap;
   }
   .services-story-copy {
     padding: 25px 0 0;

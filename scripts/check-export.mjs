@@ -2,7 +2,7 @@ import { readFile, access } from "node:fs/promises";
 import assert from "node:assert/strict";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 let checked = 0;
-for (const route of ["", "/about"]) {
+for (const route of ["", "/about", "/services"]) {
   const html = await readFile(`out${route}/index.html`, "utf8");
   const urls = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)]
     .map((match) => match[1])
@@ -19,12 +19,19 @@ for (const route of ["", "/about"]) {
   assert.match(html, /id="main-navigation"/);
   assert.match(html, /href="[^" ]*about\//);
   if (!route) assert.match(html.replace(/<!--.*?-->/g, ""), /01\s*\/\s*01/);
-  else {
+  else if (route === "/about") {
     assert.match(html, /Jill Sances/i);
     assert.match(html, /1 PETRUS 4:10/);
     assert.equal((html.match(/class="value-card"/g) || []).length, 4);
+  } else {
+    assert.match(html, /id="process"/);
+    for (let step = 0; step < 4; step++) {
+      assert.match(html, new RegExp(`id="step-heading-${step}"`));
+      assert.match(html, new RegExp(`id="step-panel-${step}"`));
+    }
+    assert.equal((html.match(/class="offering-card"/g) || []).length, 3);
   }
 }
 console.log(
-  `PASS: both pages, ${checked} asset and route references, headings, navigation and About sections.`,
+  `PASS: three pages, ${checked} asset and route references, headings, navigation and About sections.`,
 );

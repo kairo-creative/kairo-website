@@ -21,26 +21,37 @@ export default function Reviews() {
       <div className="review-heading">
         <p className="eyebrow">{t("Klanten review")}</p>
         <h2 id="review-title">
-          {t("Vertrouwen in")}{" "}<em>{t("creatie.")}</em>
+          {t("Vertrouwen in")} <em>{t("creatie.")}</em>
         </h2>
       </div>
       <div className="review-controls">
-        <button
-          aria-label={t("Vorige review")}
-          disabled={reviews.length < 2}
-          onClick={() =>
-            setIndex((index - 1 + reviews.length) % reviews.length)
-          }
-        >
-          <Arrow left />
-        </button>
-        <button
-          aria-label={t("Volgende review")}
-          disabled={reviews.length < 2}
-          onClick={() => setIndex((index + 1) % reviews.length)}
-        >
-          <Arrow />
-        </button>
+        {reviews.length > 1 ? (
+          <>
+            <button
+              aria-label={t("Vorige review")}
+              onClick={() =>
+                setIndex((index - 1 + reviews.length) % reviews.length)
+              }
+            >
+              <Arrow left />
+            </button>
+            <button
+              aria-label={t("Volgende review")}
+              onClick={() => setIndex((index + 1) % reviews.length)}
+            >
+              <Arrow />
+            </button>
+          </>
+        ) : (
+          <>
+            <a href="/services/#main" aria-label={t("Bekijk onze diensten")}>
+              <Arrow left />
+            </a>
+            <a href="#contact" aria-label={t("Neem contact op")}>
+              <Arrow />
+            </a>
+          </>
+        )}
         <span>
           {String(index + 1).padStart(2, "0")} /{" "}
           {String(reviews.length).padStart(2, "0")}

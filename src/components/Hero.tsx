@@ -74,7 +74,7 @@ export default function Hero() {
           <a className="button filled" href="#work">
             {t("Bekijk ons werk")} <Arrow />
           </a>
-          <a className="button outlined" href="#services">
+          <a className="button outlined" href="/services/#main">
             {t("Onze services")} <Arrow />
           </a>
         </div>

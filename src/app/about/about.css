@@ -35,23 +35,6 @@
   font-size: clamp(58px, 5.55vw, 88px);
   line-height: 0.99;
 }
-.seasons-diaeresis {
-  position: relative;
-  display: inline-block;
-}
-.seasons-diaeresis::after {
-  content: "";
-  position: absolute;
-  top: 0.04em;
-  left: 50%;
-  width: 0.045em;
-  height: 0.045em;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0.13em 0 currentColor;
-  transform: translateX(-0.09em);
-  pointer-events: none;
-}
 .about-rule {
   width: 74px;
   height: 1px;
@@ -312,7 +295,24 @@
   .about-hero h1 {
     font-size: clamp(42px, 9.5vw, 66px);
   }
-  .about-rule {
+  .seasons-diaeresis {
+  position: relative;
+  display: inline-block;
+}
+.seasons-diaeresis::after {
+  content: "";
+  position: absolute;
+  top: 0.04em;
+  left: 50%;
+  width: 0.045em;
+  height: 0.045em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0.13em 0 currentColor;
+  transform: translateX(-0.09em);
+  pointer-events: none;
+}
+.about-rule {
     margin: 28px 0 22px;
     width: 55px;
   }

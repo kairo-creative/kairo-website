@@ -41,10 +41,10 @@ export default function Home() {
           <span id="work" className="anchor-target" />
           {services.map((service, index) => (
             <a
-              href="#contact"
+              href={`/services/#${["branding", "design", "creative-direction"][index]}`}
               className="service-card"
               key={service.number}
-              aria-label={`${service.title} — ${t("neem contact op")}`}
+              aria-label={`${service.title} — ${t("Lees verder")}`}
             >
               <img
                 src={asset(`/images/${service.image}-1440.webp`)}

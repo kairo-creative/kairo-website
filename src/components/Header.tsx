@@ -89,6 +89,7 @@ export default function Header() {
             onClick={() => setOpen(false)}
             aria-current={
               (item.label === "About" && pathname.startsWith("/about")) ||
+              (item.label === "Services" && pathname.startsWith("/services")) ||
               (item.label === "Home" && pathname === "/")
                 ? "page"
                 : undefined

@@ -22,6 +22,7 @@ const english: Record<string, string> = {
   "Bekijk ons werk": "View our work",
   "Onze services": "Our services",
   "Onze diensten": "Our services",
+  "Bekijk onze diensten": "View our services",
   "Ontworpen met intentie.": "Designed with intention.",
   "Gebouwd voor": "Built for",
   "impact.": "impact.",

@@ -3,8 +3,6 @@ import Link from "next/link";
 import { useLanguage } from "./Language";
 import ContactCTA from "./ContactCTA";
 import { navigation } from "../content/home";
-import { asset } from "../lib/assets";
-import Arrow from "./Arrow";
 const Instagram = () => (
   <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
     <rect x="4" y="4" width="24" height="24" rx="7" />
@@ -50,20 +48,6 @@ export default function Footer() {
             </Link>
           ))}
         </nav>
-        <div className="footer-instagram">
-          <a className="footer-instagram-heading eyebrow" href="https://www.instagram.com/kairocreativeagency/" target="_blank" rel="noopener noreferrer" aria-label={t("Instagram (opent in nieuw tabblad)")}>
-            Instagram <Arrow />
-          </a>
-          <a className="footer-instagram-post" href="https://www.instagram.com/kairocreativeagency/p/Dgx_XmZDRmn/" target="_blank" rel="noopener noreferrer" aria-label={t("Bekijk ons Instagrambericht (opent in nieuw tabblad)")}>
-            <img src={asset("/images/instagram/kairo-introduction.webp")} alt={t("Kairo Creative monogram in warm zonlicht")} width="800" height="1000" loading="lazy" />
-          </a>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <p>© 2026 Kairo Creative Agency. {t("Alle rechten voorbehouden.")}</p>
-        <p>
-          <span>Privacy</span> · <span>{t("Algemene voorwaarden")}</span>
-        </p>
         <div className="socials" aria-label={t("Sociale kanalen")}>
           <a
             href="https://www.instagram.com/kairocreativeagency/"
@@ -90,6 +74,12 @@ export default function Footer() {
             <Linkedin />
           </a>
         </div>
+      </div>
+      <div className="footer-bottom">
+        <p>© 2026 Kairo Creative Agency. {t("Alle rechten voorbehouden.")}</p>
+        <p>
+          <span>Privacy</span> · <span>{t("Algemene voorwaarden")}</span>
+        </p>
       </div>
       <details id="contact-details" className="contact-details">
         <summary>{t("Contactgegevens")}</summary>

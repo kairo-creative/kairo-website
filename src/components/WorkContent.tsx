@@ -53,10 +53,10 @@ export default function WorkContent() {
       <main id="main" className="work-page">
         <section className="work-hero" aria-labelledby="work-title">
           <img
-            src={asset("/images/work/hero.webp")}
+            src={asset("/images/work/hero-brand-corrected.webp")}
             alt=""
-            width="1916"
-            height="821"
+            width="1911"
+            height="823"
             fetchPriority="high"
           />
           <div className="work-hero-copy">

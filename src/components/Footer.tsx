@@ -42,21 +42,6 @@ export default function Footer() {
         </div>
         <ContactCTA />
       </div>
-      <section className="footer-instagram" aria-labelledby="footer-instagram-title">
-        <div className="footer-instagram-copy">
-          <p className="eyebrow">Instagram</p>
-          <h2 id="footer-instagram-title">{t("Volg onze creatieve wereld.")}</h2>
-          <a className="footer-instagram-account" href="https://www.instagram.com/kairocreativeagency/" target="_blank" rel="noopener noreferrer" aria-label={t("Instagram (opent in nieuw tabblad)")}>
-            <Instagram />
-            <span>@kairocreativeagency</span>
-            <Arrow />
-          </a>
-        </div>
-        <a className="footer-instagram-post" href="https://www.instagram.com/kairocreativeagency/p/Dgx_XmZDRmn/" target="_blank" rel="noopener noreferrer" aria-label={t("Bekijk ons Instagrambericht (opent in nieuw tabblad)")}>
-          <img src={asset("/images/instagram/kairo-introduction.webp")} alt={t("Kairo Creative monogram in warm zonlicht")} width="800" height="1000" loading="lazy" />
-          <span>{t("Bekijk op Instagram")}<Arrow /></span>
-        </a>
-      </section>
       <div className="footer-middle">
         <nav aria-label={t("Footernavigatie")}>
           {navigation.map((item) => (
@@ -65,6 +50,20 @@ export default function Footer() {
             </Link>
           ))}
         </nav>
+        <div className="footer-instagram">
+          <a className="footer-instagram-heading eyebrow" href="https://www.instagram.com/kairocreativeagency/" target="_blank" rel="noopener noreferrer" aria-label={t("Instagram (opent in nieuw tabblad)")}>
+            Instagram <Arrow />
+          </a>
+          <a className="footer-instagram-post" href="https://www.instagram.com/kairocreativeagency/p/Dgx_XmZDRmn/" target="_blank" rel="noopener noreferrer" aria-label={t("Bekijk ons Instagrambericht (opent in nieuw tabblad)")}>
+            <img src={asset("/images/instagram/kairo-introduction.webp")} alt={t("Kairo Creative monogram in warm zonlicht")} width="800" height="1000" loading="lazy" />
+          </a>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <p>© 2026 Kairo Creative Agency. {t("Alle rechten voorbehouden.")}</p>
+        <p>
+          <span>Privacy</span> · <span>{t("Algemene voorwaarden")}</span>
+        </p>
         <div className="socials" aria-label={t("Sociale kanalen")}>
           <a
             href="https://www.instagram.com/kairocreativeagency/"
@@ -91,12 +90,6 @@ export default function Footer() {
             <Linkedin />
           </a>
         </div>
-      </div>
-      <div className="footer-bottom">
-        <p>© 2026 Kairo Creative Agency. {t("Alle rechten voorbehouden.")}</p>
-        <p>
-          <span>Privacy</span> · <span>{t("Algemene voorwaarden")}</span>
-        </p>
       </div>
       <details id="contact-details" className="contact-details">
         <summary>{t("Contactgegevens")}</summary>

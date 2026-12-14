@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useLanguage } from "./Language";
 import ContactCTA from "./ContactCTA";
 import { navigation } from "../content/home";
+import { asset } from "../lib/assets";
+import Arrow from "./Arrow";
 const Instagram = () => (
   <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
     <rect x="4" y="4" width="24" height="24" rx="7" />
@@ -40,6 +42,21 @@ export default function Footer() {
         </div>
         <ContactCTA />
       </div>
+      <section className="footer-instagram" aria-labelledby="footer-instagram-title">
+        <div className="footer-instagram-copy">
+          <p className="eyebrow">Instagram</p>
+          <h2 id="footer-instagram-title">{t("Volg onze creatieve wereld.")}</h2>
+          <a className="footer-instagram-account" href="https://www.instagram.com/kairocreativeagency/" target="_blank" rel="noopener noreferrer" aria-label={t("Instagram (opent in nieuw tabblad)")}>
+            <Instagram />
+            <span>@kairocreativeagency</span>
+            <Arrow />
+          </a>
+        </div>
+        <a className="footer-instagram-post" href="https://www.instagram.com/kairocreativeagency/p/Dgx_XmZDRmn/" target="_blank" rel="noopener noreferrer" aria-label={t("Bekijk ons Instagrambericht (opent in nieuw tabblad)")}>
+          <img src={asset("/images/instagram/kairo-introduction.webp")} alt={t("Kairo Creative monogram in warm zonlicht")} width="800" height="1000" loading="lazy" />
+          <span>{t("Bekijk op Instagram")}<Arrow /></span>
+        </a>
+      </section>
       <div className="footer-middle">
         <nav aria-label={t("Footernavigatie")}>
           {navigation.map((item) => (

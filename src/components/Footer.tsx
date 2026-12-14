@@ -42,13 +42,7 @@ export default function Footer() {
       </div>
       <div className="footer-middle">
         <nav aria-label={t("Footernavigatie")}>
-          {[
-            navigation[0],
-            navigation[3],
-            navigation[1],
-            navigation[2],
-            navigation[4],
-          ].map((item) => (
+          {navigation.map((item) => (
             <Link href={item.href} key={item.label}>
               {item.label}
             </Link>

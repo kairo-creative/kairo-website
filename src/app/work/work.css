@@ -184,13 +184,17 @@
   max-width: 850px;
   margin: auto;
 }
-.work-next .button {
+.work-next .work-contact {
   margin-top: 32px;
-  border-color: var(--espresso);
-}
-.work-next .button:hover {
   background: var(--espresso);
   color: var(--cream);
+  border-color: var(--espresso);
+}
+.work-next .work-contact:hover,
+.work-next .work-contact:focus-visible {
+  background: var(--cream);
+  color: var(--espresso);
+  border-color: var(--espresso);
 }
 .work-dialog {
   width: min(1120px, 94vw);

@@ -136,7 +136,7 @@ export default function WorkContent() {
         <section className="work-next" aria-labelledby="work-next-title">
           <p className="eyebrow">Kairo Creative</p>
           <h2 id="work-next-title">{c.next}</h2>
-          <a className="button outlined" href="#contact">
+          <a className="button work-contact" href="#contact">
             {c.contact}
             <Arrow />
           </a>
